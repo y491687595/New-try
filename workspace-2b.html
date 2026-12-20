@@ -41,30 +41,29 @@ main{overflow-wrap:anywhere}
 <body>
 <header id="top"><nav class="wrap" aria-label="页面导航"><a href="#top" class="brand">Workspace</a><div><a href="#projects">项目</a><a href="#profile">教育与联系</a><a href="#experience">经历</a></div></nav></header>
 <main>
-<div class="hero"><div class="wrap"><h1>Workspace</h1><div class="hero-bottom"><div><p class="identity">B 端 AI 产品经理｜企业办公 Agent</p><p class="muted">AMD / Intel 海外协作经验 · 英语可作为工作语言</p></div><div><p class="muted">负责 Herdsman 企业办公 Agent 从 0 到 1 的设计与交付。针对企业离线办公、数据隐私和推理成本要求，制定本地模型选型与端云路由策略，推动 OEM 预装和企业客户验收。</p><div class="hero-actions"><a class="button" href="#herdsman">查看 Herdsman 案例 ↓</a><a class="button secondary" href="https://y491687595.github.io/New-try/#explore">体验 Agent Eval ↗</a></div></div></div></div></div>
+<div class="hero"><div class="wrap"><h1>Workspace</h1><div class="hero-bottom"><div><p class="identity">B 端 AI 产品经理｜企业办公 Agent</p><p class="muted">AMD / Intel 海外协作经验 · 英语可作为工作语言</p></div><div><p class="muted">负责 Herdsman 企业办公 Agent 从 0 到 1 的设计与交付。针对企业离线办公、数据隐私和推理成本要求，设计本地 Agent 任务流程与端云路由策略，推动 OEM 预装和企业客户验收。</p><div class="hero-actions"><a class="button" href="#herdsman">查看 Herdsman 案例 ↓</a><a class="button secondary" href="https://y491687595.github.io/New-try/#explore">体验 Agent Eval ↗</a></div></div></div></div></div>
 <section class="projects" id="projects"><div class="wrap"><div class="heading"><p class="eyebrow">代表项目</p><h2>Selected Work</h2></div>
 <div class="portfolio">
 <article class="product" id="herdsman">
 <h3>Herdsman</h3>
 <p class="muted">企业本地 AI 办公助手 · 与 <strong>8 家 OEM</strong> 完成预装交付，授权覆盖 <strong>8 万+ 台</strong>设备，已激活 <strong>2 万+ 台</strong></p>
 <article class="feature" style="margin-top:24px">
-<h4>RAG 知识库 · 企业保险条款问答</h4>
-<p><strong>业务场景：</strong>在 AMD 395、128GB 内存设备上部署本地知识库，接入 <strong>2,000 余份保险资料</strong>。保险条款与适用条件常分散在相邻段落，切分后容易遗漏关键数据。受本地模型上下文窗口限制，需要在分段长度、前后文补充范围和召回内容量之间取舍，确保回答涵盖适用条件，引用可追溯到原文。</p>
-<p><strong>方案设计：</strong>梳理多格式资料入库、检索和引用展示流程。采用 MinerU 解析文档，保留章节目录并建立层次化索引。针对条款被截断的问题，扩大切块并补充相邻段落，结合 BGE-M3 与混合检索召回相关条款。对解析异常的资料进行人工清洗和标注。</p>
-<p><strong>效果验证：</strong>围绕关键数据遗漏、适用条件缺失和回答不全三类问题，使用保险问答测试集开展多轮自动化回归。逐题对照资料原文、召回片段、模型回答和标准答案，区分检索遗漏与生成错误，核查引用是否支持回答。检索 <strong>Top-1 准确率由 80% 提升至 95%</strong>。</p>
-</article>
-<div class="feature-grid supporting-features">
-<article class="feature">
-<h4>模型选型与端云路由</h4>
-<p>统一管理 AMD、Intel、NVIDIA 平台的本地模型。针对离线和隐私要求，明确哪些任务需在本地执行，哪些可调用云端模型。</p>
-<p>用固定办公场景对比 <strong>7 款模型</strong>的输出质量、指令遵循、响应速度与成本。采用端云混合路由后，Token 成本平均降低约 <strong>30%</strong>。</p>
-</article>
-<article class="feature">
 <h4>本地 Agent 任务设计</h4>
 <p>将可一步完成的操作设计为独立功能，跨工具、多步骤的文件处理任务由 Agent 编排。</p>
 <p>通过调用日志定位工具重复调用、上下文过长引发的内存不足。按模型能力限制可用工具，明确各工具的触发条件，压缩过长上下文，并确定本地运行的最低算力要求。</p>
 </article>
-</div>
+<article class="feature" style="margin-top:24px">
+<h4>RAG 知识库 · 企业保险条款问答</h4>
+<p><strong>业务场景：</strong>在 AMD 395、128GB 内存设备上部署本地知识库，接入 <strong>2,000 余份保险资料</strong>。条款与适用条件常跨段分布，切分后易遗漏关键数据。结合本地模型上下文窗口，平衡切块大小、前后文补充范围与召回量。</p>
+<p><strong>方案设计：</strong>梳理多格式资料入库、检索与引用展示流程。用 MinerU 解析文档，按章节建立层次化索引。扩大切块并补充相邻段落，结合 BGE-M3 和混合检索召回完整条款，人工清洗标注异常资料。</p>
+<p><strong>效果验证：</strong>基于保险问答测试集开展多轮自动化回归，逐题对照原文、召回片段、模型回答与标准答案，定位数据遗漏、条件缺失和回答不全的原因，核验引用。检索 <strong>Top-1 准确率由 80% 提升至 95%</strong>。</p>
+</article>
+<article class="feature" style="margin-top:24px">
+<h4>端云智能路由 · 推理成本与任务稳定性</h4>
+<p><strong>任务分配：</strong>针对企业办公任务难度差异，设计自动路由与手动指定模型两种模式。自动模式下，会议纪要、单份文档摘要优先在本地处理，多份材料对比、数据分析优先调用云端，减少员工手动切换模型的操作。</p>
+<p><strong>成本与容量：</strong>结合模型可用性、会话云端预算和输入长度调整执行顺序。未命中预设规则或工具失败保护时，若输入超过本地上下文容量的 <strong>90%</strong>，优先转至可用的云端模型。采用端云混合路由后，Token 成本平均降低约 <strong>30%</strong>。</p>
+<p><strong>异常处理：</strong>同一轮多步任务默认沿用首次确定的模型顺序。将本地首次输出的等待阈值设为 <strong>15 秒</strong>，超时或输出前失败时尝试备用模型。若中途失败，保留已有内容并提示错误，避免重复生成。记录路由依据、失败原因和用量，供团队复盘。</p>
+</article>
 <div class="feature-grid supporting-features">
 <article class="feature">
 <h4>OEM 预装与企业客户交付</h4>
