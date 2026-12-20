@@ -33,6 +33,9 @@ main{overflow-wrap:anywhere}
 .hero-actions .button{margin-top:0}
 .hero-actions .secondary{background:transparent;color:var(--ink);border:1px solid var(--line)}
 @media(min-width:781px){.feature-grid.supporting-features{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#personal-projects{border-bottom:1px solid var(--line)}
+#personal-projects .eyebrow,#projects .eyebrow{font-size:17px;font-weight:600;color:var(--ink)}
+@media(max-width:780px){#personal-title{font-size:clamp(26px,8vw,36px)}}
 </style>
 </head>
 <body>
@@ -44,17 +47,17 @@ main{overflow-wrap:anywhere}
 <article class="product" id="herdsman">
 <h3>Herdsman</h3>
 <p class="muted">企业本地 AI 办公助手 · 与 <strong>8 家 OEM</strong> 完成预装交付，授权覆盖 <strong>8 万+ 台</strong>设备，已激活 <strong>2 万+ 台</strong></p>
-<div class="feature-grid">
+<article class="feature" style="margin-top:24px">
+<h4>RAG 知识库 · 企业保险条款问答</h4>
+<p><strong>业务场景：</strong>在 AMD 395、128GB 内存设备上部署本地知识库，接入 <strong>2,000 余份保险资料</strong>。保险条款与适用条件常分散在相邻段落，切分后容易遗漏关键数据。受本地模型上下文窗口限制，需要在分段长度、前后文补充范围和召回内容量之间取舍，确保回答涵盖适用条件，引用可追溯到原文。</p>
+<p><strong>方案设计：</strong>梳理多格式资料入库、检索和引用展示流程。采用 MinerU 解析文档，保留章节目录并建立层次化索引。针对条款被截断的问题，扩大切块并补充相邻段落，结合 BGE-M3 与混合检索召回相关条款。对解析异常的资料进行人工清洗和标注。</p>
+<p><strong>效果验证：</strong>围绕关键数据遗漏、适用条件缺失和回答不全三类问题，使用保险问答测试集开展多轮自动化回归。逐题对照资料原文、召回片段、模型回答和标准答案，区分检索遗漏与生成错误，核查引用是否支持回答。检索 <strong>Top-1 准确率由 80% 提升至 95%</strong>。</p>
+</article>
+<div class="feature-grid supporting-features">
 <article class="feature">
 <h4>模型选型与端云路由</h4>
 <p>统一管理 AMD、Intel、NVIDIA 平台的本地模型。针对离线和隐私要求，明确哪些任务需在本地执行，哪些可调用云端模型。</p>
 <p>用固定办公场景对比 <strong>7 款模型</strong>的输出质量、指令遵循、响应速度与成本。采用端云混合路由后，Token 成本平均降低约 <strong>30%</strong>。</p>
-</article>
-<article class="feature">
-<h4>企业知识库 · 保险条款问答</h4>
-<p>在 AMD 395、128GB 内存设备上接入 <strong>2,000 余份保险资料</strong>。针对条款与适用条件被切开、回答遗漏关键数据的问题，调整分段和召回策略。</p>
-<p>采用 MinerU 解析多格式文档，保留目录层级，扩大分段并补充上下文。结合 BGE-M3、分层索引与混合检索，人工清洗标注解析异常的资料。</p>
-<p>用保险问答测试集做多轮自动化回归，逐项核对原文、召回片段、模型回答与标准答案，检索 <strong>Top-1 准确率从 80% 提升至 95%</strong>。</p>
 </article>
 <article class="feature">
 <h4>本地 Agent 任务设计</h4>
@@ -74,7 +77,10 @@ main{overflow-wrap:anywhere}
 </article>
 </div>
 </article>
-<div class="heading" style="margin-top:24px"><p class="eyebrow">个人设计项目</p><h2>Personal Projects</h2></div>
+</div></div></section>
+<section id="personal-projects" aria-labelledby="personal-title"><div class="wrap">
+<div class="heading"><p class="eyebrow">个人设计项目</p><h2 id="personal-title">Personal Projects</h2></div>
+<div class="portfolio">
 <article class="card finance"><h3>Finance-AI 量化投研与风控 Agent</h3><p>拆解个股研究流程，建立 4 个分析层次，覆盖 10 项核心指标及多项历史风险事件。用 Hard Gate 独立识别重大风险，避免基本面得分掩盖硬性风险。</p><p>设计公告自动获取、LLM 语义分析、原文引用校验和结果归档流程，采用规则引擎与 LLM 混合架构，并通过类型检查。定位为投研辅助与风险筛查工具，优先保障数据真实性、风险可解释性和结论可追溯性。</p></article>
 <article class="card finance"><h3>Dog-Go 遛狗小程序</h3><p>围绕日常遛狗场景设计，支持遛狗计时与轨迹记录、附近地点探索、打卡成就和历史记录查看。通过网页演示体验主要页面与交互，地图和轨迹采用模拟展示。</p><a class="button" href="https://y491687595.github.io/New-try/dog-go.html">体验 Dog-Go ↗</a></article>
 </div></div></section>
